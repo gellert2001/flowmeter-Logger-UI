@@ -83,6 +83,7 @@ class _WebsocketScreenState extends State<WebsocketScreen> {
                         foregroundColor: Colors.white,
                       ),
                       child: Text(socketService.isConnected ? 'disconnect' : 'connect'),
+
                     ),
                   ],
                 ),

@@ -28,7 +28,7 @@ class SocketService extends ChangeNotifier {
     final ip = ipcontroller.text.trim();
     final port = portcontroller.text.trim();
     if (ip.isEmpty) return;
-    final url = 'ws://$ip:$port/ws';
+    final url = 'ws://$ip:$port';
     notifyListeners();
     try {
       
@@ -46,12 +46,15 @@ class SocketService extends ChangeNotifier {
           notifyListeners();
         },
         onDone: () {
-              disconnect();
-              state = "Disconnected";
-              notifyListeners();
+          // NE írja felül a hibaüzenetet, ha már hiba volt!
+          if (!state.startsWith("Hiba")) {
+            state = "Disconnected ($url)";
+          }
+          isConnected = false;
+          notifyListeners();
         },
         onError: (err) {
-          state = err.toString();
+          state = "Hiba ($url): $err";
           isConnected = false;
           notifyListeners();
         },
